@@ -1,0 +1,6 @@
+# Keep the build context minimal and never send secrets to the Docker daemon.
+*
+!package.json
+!package-lock.json
+!migrations/
+!src/

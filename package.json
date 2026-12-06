@@ -1,0 +1,45 @@
+{
+  "name": "gaming-event-planner",
+  "version": "1.0.0",
+  "description": "Organizer tool for a gaming event: board game rounds, Mario Kart tournament and pizza order.",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/server.ts",
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "migrate": "node --env-file-if-exists=.env src/database/run-migrations.ts",
+    "database:up": "docker compose up --detach --wait database",
+    "database:down": "docker compose down",
+    "generate-secrets": "node scripts/generate-secrets.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SCHATBA_T3DT/gaming-event-planner.git"
+  },
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/SCHATBA_T3DT/gaming-event-planner/issues"
+  },
+  "homepage": "https://github.com/SCHATBA_T3DT/gaming-event-planner#readme",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/ejs": "^3.1.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  }
+}

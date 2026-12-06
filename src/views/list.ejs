@@ -1,0 +1,65 @@
+<%- include('partials/head', { pageTitle: metadata.title }) %>
+<section>
+  <div class="section-head">
+    <h2><%= metadata.title %></h2>
+    <a class="button secondary" href="<%= base %>/<%= list.key %>/export">⬇ Export list</a>
+  </div>
+
+  <% if (list.description) { %>
+    <p class="card description"><%= list.description %></p>
+  <% } %>
+
+  <% if (isAdmin) { %>
+    <div class="card admin-panel">
+      <h3>Admin</h3>
+      <form method="post" action="<%= base %>/<%= list.key %>/description" class="stack">
+        <%- include('partials/field', { formId: 'description', name: 'description', label: 'Description', value: list.description, max: 500, type: 'textarea', required: false }) %>
+        <button type="submit">Save description</button>
+      </form>
+      <form method="post" action="<%= base %>/<%= list.key %>/registrations" class="inline">
+        <input type="hidden" name="open" value="<%= list.registrationsOpen ? 'false' : 'true' %>">
+        <span>Registrations are <strong><%= list.registrationsOpen ? 'open' : 'closed' %></strong>.</span>
+        <button type="submit" class="secondary"><%= list.registrationsOpen ? 'Close registrations' : 'Open registrations' %></button>
+      </form>
+    </div>
+  <% } %>
+
+  <% if (metadata.showCount) { %>
+    <p class="count"><strong><%= list.entries.length %></strong> <%= list.entries.length === 1 ? 'entry' : 'entries' %></p>
+  <% } %>
+
+  <% if (list.registrationsOpen) { %>
+    <form method="post" action="<%= base %>/<%= list.key %>/entries" class="card inline-form">
+      <%- include('partials/field', { formId: 'add-entry', name: 'name', label: 'Your name', value: '', max: 50, type: 'text', required: true, hideLabel: true }) %>
+      <button type="submit">Register</button>
+    </form>
+  <% } else { %>
+    <p class="alert info">Registrations are closed.</p>
+  <% } %>
+
+  <% if (list.entries.length === 0) { %>
+    <p class="empty">Nobody registered yet.</p>
+  <% } else { %>
+    <ol class="entries card">
+      <% for (const entry of list.entries) { %>
+        <li>
+          <div class="entry">
+            <span class="entry-text"><span class="entry-name"><%= entry.name %></span></span>
+            <% if (list.registrationsOpen) { %>
+              <span class="icons">
+                <%- include('partials/icon-button', { formId: 'edit-entry-' + entry.id, icon: 'pen', label: 'Edit entry' }) %>
+                <%- include('partials/confirm-remove', { formId: 'delete-entry-' + entry.id, action: base + '/' + list.key + '/entries/' + entry.id + '/delete', expected: entry.name, label: 'Remove entry', warning: '' }) %>
+              </span>
+            <% } %>
+          </div>
+          <% if (list.registrationsOpen) { %>
+            <%- include('partials/dialog-start', { formId: 'edit-entry-' + entry.id, title: 'Edit entry', action: base + '/' + list.key + '/entries/' + entry.id + '/edit' }) %>
+              <%- include('partials/field', { formId: 'edit-entry-' + entry.id, name: 'name', label: 'Name', value: entry.name, max: 50, type: 'text', required: true, hideLabel: true }) %>
+            <%- include('partials/dialog-end', { formId: 'edit-entry-' + entry.id, submitLabel: 'Save', danger: false }) %>
+          <% } %>
+        </li>
+      <% } %>
+    </ol>
+  <% } %>
+</section>
+<%- include('partials/foot') %>

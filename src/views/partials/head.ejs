@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title><%= pageTitle %> · Gaming Event Planner</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body data-autorefresh="<%= autoRefresh ? 'true' : 'false' %>">
+<header class="site-header">
+  <div class="title-row">
+    <h1>🎲 Gaming Event Planner</h1>
+    <div class="admin">
+      <% if (isAdmin) { %>
+        <span class="badge">Admin mode</span>
+        <form method="post" action="<%= base %>/admin/logout">
+          <input type="hidden" name="returnTo" value="<%= tab %>">
+          <button type="submit" class="secondary small">Leave admin mode</button>
+        </form>
+      <% } else { %>
+        <details class="dropdown" <%= isOpen('admin-login') ? 'open' : '' %>>
+          <summary>Admin</summary>
+          <form method="post" action="<%= base %>/admin/login" class="stack">
+            <input type="hidden" name="returnTo" value="<%= tab %>">
+            <label class="field">
+              <span>Password</span>
+              <input type="password" name="password" required autocomplete="current-password">
+            </label>
+            <%- include('field-error', { fieldError: errorFor('admin-login', 'password') }) %>
+            <button type="submit">Enable admin mode</button>
+          </form>
+        </details>
+      <% } %>
+    </div>
+  </div>
+  <nav class="tabs">
+    <% for (const tabEntry of tabs) { %>
+      <a href="<%= base + tabEntry.path %>" <%- tabEntry.key === tab ? 'aria-current="page"' : '' %>><%= tabEntry.label %></a>
+    <% } %>
+  </nav>
+</header>
+<main id="live">
+<% if (message) { %>
+  <p class="alert" role="alert"><%= message %></p>
+<% } %>

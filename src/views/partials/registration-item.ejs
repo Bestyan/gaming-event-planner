@@ -1,0 +1,17 @@
+<%# Parameters: registration, round %>
+<li>
+  <div class="entry">
+    <span class="entry-text">
+      <span class="entry-name"><%= registration.name %></span>
+      <% if (registration.comment) { %><span class="comment"><%= registration.comment %></span><% } %>
+    </span>
+    <span class="icons">
+      <%- include('icon-button', { formId: 'edit-registration-' + registration.id, icon: 'pen', label: 'Edit sign-up' }) %>
+      <%- include('confirm-remove', { formId: 'delete-registration-' + registration.id, action: base + '/rounds/' + round.id + '/registrations/' + registration.id + '/delete', expected: registration.name, label: 'Remove sign-up', warning: '' }) %>
+    </span>
+  </div>
+  <%- include('dialog-start', { formId: 'edit-registration-' + registration.id, title: 'Edit sign-up', action: base + '/rounds/' + round.id + '/registrations/' + registration.id + '/edit' }) %>
+    <%- include('field', { formId: 'edit-registration-' + registration.id, name: 'name', label: 'Name', value: registration.name, max: 50, type: 'text', required: true }) %>
+    <%- include('field', { formId: 'edit-registration-' + registration.id, name: 'comment', label: 'Comment', value: registration.comment, max: 100, type: 'text', required: false }) %>
+  <%- include('dialog-end', { formId: 'edit-registration-' + registration.id, submitLabel: 'Save', danger: false }) %>
+</li>

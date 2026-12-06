@@ -1,0 +1,10 @@
+<%# Parameters: formId, action, expected, label (e.g. "Delete round"), warning %>
+<%- include('icon-button', { formId, icon: 'trash', label }) %>
+<%- include('dialog-start', { formId, title: label, action }) %>
+    <% if (warning) { %><p class="hint"><%= warning %></p><% } %>
+    <label class="field">
+      <span>Type <code><%= expected %></code> to confirm removal</span>
+      <input type="text" name="confirmation" autocomplete="off" spellcheck="false" required data-expected="<%= expected %>">
+    </label>
+    <%- include('field-error', { fieldError: errorFor(formId, 'confirmation') }) %>
+<%- include('dialog-end', { formId, submitLabel: 'Remove', danger: true }) %>

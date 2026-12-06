@@ -1,0 +1,17 @@
+<%# Parameters: formId, name, label, value, max, type ('text' | 'textarea' | 'number'), required.
+    Optional: hideLabel (label is shown only as placeholder; kept for screen readers) %>
+<label class="field">
+  <% if (locals.hideLabel) { %>
+    <span class="visually-hidden"><%= label %></span>
+  <% } else { %>
+    <span><%= label %><% if (!required) { %> <small>(optional)</small><% } %></span>
+  <% } %>
+  <% if (type === 'textarea') { %>
+    <textarea name="<%= name %>" maxlength="<%= max %>" rows="4" <%= required ? 'required' : '' %>><%= valueFor(formId, name, value) %></textarea>
+  <% } else if (type === 'number') { %>
+    <input type="number" name="<%= name %>" min="2" max="99" step="1" inputmode="numeric" value="<%= valueFor(formId, name, value) %>" <%= required ? 'required' : '' %>>
+  <% } else { %>
+    <input type="text" name="<%= name %>" maxlength="<%= max %>" value="<%= valueFor(formId, name, value) %>" <% if (locals.hideLabel) { %>placeholder="<%= label %>"<% } %> <%= required ? 'required' : '' %>>
+  <% } %>
+  <%- include('field-error', { fieldError: errorFor(formId, name) }) %>
+</label>

@@ -1,0 +1,9 @@
+<%# Parameters: formId, round (null when creating) %>
+<%- include('field', { formId, name: 'name', label: 'Round name (include the board game title)', value: round ? round.name : '', max: 50, type: 'text', required: true }) %>
+<%- include('field', { formId, name: 'description', label: 'Description (theme, genre, what makes it interesting)', value: round ? round.description : '', max: 500, type: 'textarea', required: true }) %>
+<%- include('field', { formId, name: 'playingTime', label: 'Playing time including rules teach (for example "60–90 minutes")', value: round ? round.playingTime : '', max: 50, type: 'text', required: true }) %>
+<div class="row">
+  <%- include('field', { formId, name: 'minPlayers', label: 'Minimum players', value: round ? round.minPlayers : '', max: 2, type: 'number', required: true }) %>
+  <%- include('field', { formId, name: 'maxPlayers', label: 'Maximum players', value: round ? round.maxPlayers : '', max: 2, type: 'number', required: true }) %>
+</div>
+<%- include('field', { formId, name: 'responsible', label: 'Person responsible', value: round ? round.responsible : '', max: 100, type: 'text', required: true }) %>

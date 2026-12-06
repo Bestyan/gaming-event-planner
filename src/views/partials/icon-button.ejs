@@ -1,0 +1,2 @@
+<%# Parameters: formId, icon ('pen' | 'trash'), label. Opens the dialog of the given form. %>
+<button type="button" class="icon-button<%= icon === 'trash' ? ' danger' : '' %>" commandfor="dialog-<%= formId %>" command="show-modal" aria-label="<%= label %>" title="<%= label %>"><%- include('icon', { icon }) %></button>

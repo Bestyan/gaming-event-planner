@@ -1,0 +1,4 @@
+<%# Parameters: formId, title, action. Must be followed by dialog-end. Rendered open when the form has errors. %>
+<dialog id="dialog-<%= formId %>" aria-labelledby="dialog-<%= formId %>-title" <%= isOpen(formId) ? 'open' : '' %>>
+  <form method="post" action="<%= action %>" class="stack">
+    <h3 id="dialog-<%= formId %>-title"><%= title %></h3>

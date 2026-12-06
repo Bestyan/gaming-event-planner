@@ -1,0 +1,354 @@
+:root {
+  color-scheme: light dark;
+  --background: #f5f6fa;
+  --card: #ffffff;
+  --text: #1d2130;
+  --muted: #646b80;
+  --border: #dde0ea;
+  --accent: #4f46e5;
+  --accent-text: #ffffff;
+  --danger: #c62828;
+  --error-background: #fdecea;
+  --info-background: #e8eefc;
+  --radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #14161f;
+    --card: #1d2030;
+    --text: #e8e9f0;
+    --muted: #9aa0b5;
+    --border: #2f3347;
+    --accent: #818cf8;
+    --accent-text: #11131c;
+    --danger: #f87171;
+    --error-background: #3b1d1d;
+    --info-background: #1e2540;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
+
+.site-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem 0;
+}
+
+.title-row, main {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h1 { font-size: 1.3rem; margin: 0; }
+h2 { margin-top: 0; }
+h3 { margin: 0 0 0.5rem; }
+h4 { margin: 1rem 0 0.25rem; }
+
+.tabs {
+  max-width: 900px;
+  margin: 0.5rem auto 0;
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+.tabs a {
+  padding: 0.6rem 1rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.tabs a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+main { padding: 1.25rem 1rem 3rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin: 0 0 1rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.section-head h2 { margin: 0; }
+
+.description { white-space: pre-wrap; }
+
+.round-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+}
+
+.round-details div { display: flex; gap: 0.35rem; }
+.round-details dt::after { content: ":"; }
+.round-details dd { margin: 0; color: var(--text); }
+
+.entries {
+  margin: 0;
+  padding-left: 1.75rem;
+}
+
+.entries li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.entries li:last-child { border-bottom: none; }
+.entries.waitlist { color: var(--muted); }
+
+.entry { display: flex; gap: 0.25rem; align-items: center; }
+.entry-text { display: inline-flex; flex-wrap: wrap; column-gap: 0.5rem; align-items: baseline; min-width: 0; overflow-wrap: anywhere; }
+.entry-name { font-weight: 600; }
+.comment { color: var(--muted); font-size: 0.9rem; }
+.comment::before { content: "— "; }
+
+/* Icons stay attached to the text and never wrap onto their own line. */
+.title-line { display: flex; align-items: center; gap: 0.25rem 0.5rem; margin-bottom: 0.5rem; }
+.title-line h3 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.icons { flex-shrink: 0; }
+
+.icons { display: inline-flex; gap: 0.1rem; flex-shrink: 0; }
+
+/* 40px+ tap targets; the negative margin keeps rows compact visually. */
+button.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  margin: -0.35rem 0;
+  padding: 0.5rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  align-self: center;
+}
+
+button.icon-button.danger { background: transparent; border-color: transparent; color: var(--muted); }
+button.icon-button:hover, button.icon-button:focus-visible { color: var(--accent); border-color: var(--border); }
+button.icon-button.danger:hover, button.icon-button.danger:focus-visible { color: var(--danger); border-color: var(--border); }
+
+.icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+dialog {
+  width: min(560px, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.3);
+}
+
+dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+dialog .stack { margin-top: 0; }
+dialog h3 { margin: 0; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+.dialog-actions button { align-self: auto; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin-top: 0.25rem;
+}
+
+.round-actions { margin-top: 1rem; }
+
+details.action > summary, details.dropdown > summary, details.create > summary {
+  cursor: pointer;
+  color: var(--accent);
+  user-select: none;
+  padding: 0.5rem 0;
+  white-space: nowrap;
+}
+
+details.create > summary { font-weight: 600; }
+
+details.action[open] {
+  flex-basis: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+}
+
+details.dropdown { position: relative; }
+
+details.dropdown[open] > form {
+  position: absolute;
+  right: 0;
+  z-index: 10;
+  width: min(260px, calc(100vw - 2rem));
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+}
+
+.admin { display: flex; align-items: center; gap: 0.5rem; }
+
+.stack { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.75rem; }
+.row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.row .field { flex: 1 1 140px; }
+.inline, .inline-form { display: flex; align-items: flex-end; gap: 0.75rem; flex-wrap: wrap; }
+.inline-form .field { flex: 1 1 220px; }
+.inline { align-items: center; margin-top: 1rem; }
+
+.field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; }
+.field small { color: var(--muted); }
+
+/* At least 16px, otherwise iOS Safari zooms the page when a field is focused. */
+input, textarea {
+  font: inherit;
+  font-size: max(1rem, 16px);
+  color: inherit;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+  width: 100%;
+  min-height: 2.75rem;
+}
+
+textarea { resize: vertical; }
+
+input:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button, .button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  min-height: 2.75rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  text-decoration: none;
+  display: inline-block;
+  align-self: flex-start;
+  touch-action: manipulation;
+}
+
+button.secondary, .button.secondary { background: transparent; color: var(--accent); }
+button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+button.small { padding: 0.2rem 0.6rem; font-size: 0.85rem; min-height: 2.25rem; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.badge {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.alert {
+  background: var(--error-background);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+}
+
+.alert.info { background: var(--info-background); }
+.field-error { color: var(--danger); margin: 0; font-size: 0.85rem; }
+.empty, .hint { color: var(--muted); }
+.count { font-size: 1.1rem; }
+code { background: var(--background); border: 1px solid var(--border); border-radius: 4px; padding: 0 0.3rem; overflow-wrap: anywhere; }
+
+/* Phones */
+@media (max-width: 600px) {
+  .site-header { padding: 0.5rem 0.75rem 0; }
+  h1 { font-size: 1.1rem; }
+  h2 { font-size: 1.3rem; }
+  main { padding: 1rem 0.75rem 2.5rem; }
+  .card { padding: 0.85rem; }
+
+  /* All three tabs fit side by side instead of scrolling off-screen. */
+  .tabs { gap: 0; scrollbar-width: none; }
+  .tabs a { flex: 1 1 auto; padding: 0.65rem 0.25rem; font-size: 0.95rem; }
+
+  /* Round details as one label/value pair per line. */
+  .round-details { flex-direction: column; gap: 0.15rem; }
+  .round-details div { display: block; }
+  .round-details dt, .round-details dd { display: inline; }
+  .round-details dt::after { content: ": "; }
+
+  .entries { padding-left: 1.4rem; }
+
+  .inline-form > button, .stack > button[type="submit"] { width: 100%; }
+  .section-head .button { padding: 0.45rem 0.75rem; }
+
+  dialog { padding: 1rem; }
+  .dialog-actions button { flex: 1 1 0; }
+}
+
+@media (max-width: 340px) {
+  h1 { font-size: 1rem; }
+  .tabs a { font-size: 0.85rem; padding-inline: 0.15rem; }
+}

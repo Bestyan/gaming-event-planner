@@ -1,0 +1,7 @@
+<%# Parameters: formId, submitLabel, danger %>
+    <div class="dialog-actions">
+      <button type="button" class="secondary" commandfor="dialog-<%= formId %>" command="close">Cancel</button>
+      <button type="submit" <%- danger ? 'class="danger"' : '' %>><%= submitLabel %></button>
+    </div>
+  </form>
+</dialog>

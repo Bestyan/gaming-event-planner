@@ -1,0 +1,67 @@
+<%- include('partials/head', { pageTitle: 'Board games' }) %>
+<section>
+  <h2>Board game rounds</h2>
+
+  <details class="card create" <%= isOpen('create-round') ? 'open' : '' %>>
+    <summary>➕ Create a round</summary>
+    <form method="post" action="<%= base %>/rounds" class="stack">
+      <%- include('partials/round-fields', { formId: 'create-round', round: null }) %>
+      <button type="submit">Create round</button>
+    </form>
+  </details>
+
+  <% if (rounds.length === 0) { %>
+    <p class="empty">No rounds yet. Create the first one!</p>
+  <% } %>
+
+  <% for (const round of rounds) { %>
+    <% const full = round.players.length >= round.maxPlayers; %>
+    <article class="card round" id="round-<%= round.id %>">
+      <div class="title-line">
+        <h3><%= round.name %></h3>
+        <span class="icons">
+          <%- include('partials/icon-button', { formId: 'edit-round-' + round.id, icon: 'pen', label: 'Edit round' }) %>
+          <%- include('partials/confirm-remove', { formId: 'delete-round-' + round.id, action: base + '/rounds/' + round.id + '/delete', expected: round.name, label: 'Delete round', warning: 'This removes the round and all its sign-ups.' }) %>
+        </span>
+      </div>
+      <%- include('partials/dialog-start', { formId: 'edit-round-' + round.id, title: 'Edit round', action: base + '/rounds/' + round.id + '/edit' }) %>
+        <%- include('partials/round-fields', { formId: 'edit-round-' + round.id, round }) %>
+      <%- include('partials/dialog-end', { formId: 'edit-round-' + round.id, submitLabel: 'Save round', danger: false }) %>
+      <dl class="round-details">
+        <div><dt>Playing time</dt><dd><%= round.playingTime %></dd></div>
+        <div><dt>Players</dt><dd><%= round.minPlayers %>–<%= round.maxPlayers %></dd></div>
+        <div><dt>Responsible</dt><dd><%= round.responsible %></dd></div>
+      </dl>
+      <p class="description"><%= round.description %></p>
+
+      <h4>Players (<%= round.players.length %>/<%= round.maxPlayers %>)</h4>
+      <% if (round.players.length === 0) { %>
+        <p class="empty">Nobody signed up yet.</p>
+      <% } else { %>
+        <ol class="entries">
+          <% for (const registration of round.players) { %><%- include('partials/registration-item', { registration, round }) %><% } %>
+        </ol>
+      <% } %>
+
+      <% if (round.waitlist.length > 0) { %>
+        <h4>Waitlist (<%= round.waitlist.length %>)</h4>
+        <ol class="entries waitlist">
+          <% for (const registration of round.waitlist) { %><%- include('partials/registration-item', { registration, round }) %><% } %>
+        </ol>
+      <% } %>
+
+      <div class="actions round-actions">
+        <details class="action" <%= isOpen('register-' + round.id) ? 'open' : '' %>>
+          <summary><%= full ? 'Join waitlist' : 'Sign up' %></summary>
+          <form method="post" action="<%= base %>/rounds/<%= round.id %>/registrations" class="stack">
+            <% if (full) { %><p class="hint">The round is full. You'll be added to the waitlist.</p><% } %>
+            <%- include('partials/field', { formId: 'register-' + round.id, name: 'name', label: 'Your name', value: '', max: 50, type: 'text', required: true }) %>
+            <%- include('partials/field', { formId: 'register-' + round.id, name: 'comment', label: 'Comment (e.g. "need to leave at 20:00")', value: '', max: 100, type: 'text', required: false }) %>
+            <button type="submit"><%= full ? 'Join waitlist' : 'Sign up' %></button>
+          </form>
+        </details>
+      </div>
+    </article>
+  <% } %>
+</section>
+<%- include('partials/foot') %>
